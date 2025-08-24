@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+     <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f6f9;
+      text-align: center;
+      padding: 50px;
+    }
+    h1 {
+      color: #2c3e50;
+    }
+    p {
+      font-size: 18px;
+      color: #555;
+    }
+  </style>
+</head>
+<body>
+
+     <h1>🚀 CloudLaunch Project</h1>
+  <p>Welcome to my AWS S3 hosted static website!</p>
+  <p>This project demonstrates IAM, S3 hosting, VPC setup, and CloudFront distribution.</p>
+  <p><em>Deployed as part of AltSchool Cloud Engineering Assessment</em></p>
+    
+</body>
+</html>
+
+
+
+
+<!-- 
+
+The tasks are divided into:
+- **S3 bucket configurations** (for static site + controlled access)
+- **VPC design** (network segmentation + security)
+
+Each section explains:
+- ✅ Requirement → what the task asked  
+- ✅ Solution → exact steps I implemented  
+- ✅ Screenshot → (placeholder for evidence)  
+- ✅ Why → reasoning behind the design choice  
+
+---
+
+## Task 1: S3 Buckets + IAM
+
+### Requirement
+Create 3 S3 buckets:
+1. `cloudlaunch-site-bucket` → static website hosting (public)  
+2. `cloudlaunch-private-bucket` → private storage (restricted IAM access)  
+3. `cloudlaunch-visible-only-bucket` → private but “listable” by IAM user  
+
+Create IAM user `cloudlaunch-user` with restricted permissions.
+
+### Solution
+- Logged in to **AWS Console (root)**  
+- Created 3 buckets with the correct public/private access settings  
+- Enabled **Static Website Hosting** on `cloudlaunch-site-bucket`  
+- Created IAM user `cloudlaunch-user` → Programmatic & Console access  
+- Attached custom **inline policies**:  
+  - Full access only to assigned private bucket  
+  - Limited “list only” access to visible bucket  
+
+
+## 🧩 Task 2: VPC Design
+
+### Requirement
+Design a secure VPC:  
+- **VPC CIDR**: `10.0.0.0/16`  
+- **Subnets**:  
+  - Public: `10.0.1.0/24`  
+  - Application: `10.0.2.0/24`  
+  - Database: `10.0.3.0/28`  
+- **Routing & Connectivity**:  
+  - Internet Gateway + Route Tables for public/private segregation  
+- **Security Groups**:  
+  - App SG → Allow HTTP within VPC only  
+  - DB SG → Allow MySQL only from App Subnet  
+- IAM user should only have **Describe, List, View** permissions on VPC   -->
+
+
+<!-- # CloudLaunch – AWS Deployment
+
+## Overview
+This project demonstrates the setup of **AWS S3, IAM, and VPC components** to provision a simple but secure cloud environment.
+
+# Task 1: Static Website Hosting Using S3 + IAM
+ ## 1. S3 Buckets Setup
+  ###   a. cloudlaunch-site-bucket
+
+   - Created an S3 bucket named *cloudlaunch-site-bucket*.
+
+  - Enabled Static Website Hosting under bucket properties.
+
+  - Uploaded a simple index.html file as the website landing page.
+
+  - Configured the bucket policy to allow public read-only access.
+
+  - Verified that the website is accessible using the S3 Website URL:
+
+  
+  ```
+     https://cloudlaunch-site-bucket-dewa.s3.eu-west-1.amazonaws.com/index.html
+   ```
+   - (Bonus) Set up a CloudFront distribution in front of this bucket to enable HTTPS + caching.
+
+### b. cloudlaunch-private-bucket
+  - Created a private bucket named cloudlaunch-private-bucket.
+
+  - Blocked all public access.
+
+- Configured an IAM policy so that the designated IAM user (cloudlaunch-user) has:
+  - GetObject
+
+  - PutObject
+
+  - No DeleteObject permissions. -->
+  
+
+   
+
